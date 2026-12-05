@@ -79,11 +79,54 @@
 
         /* --- Hero Section --- */
         .hero {
-            height: 80vh; display: flex; flex-direction: column;
-            justify-content: center; align-items: center; text-align: center; padding: 0 10vw;
+            min-height: 80vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center; padding: 110px 10vw 60px;
         }
         .hero h1 { font-size: clamp(2rem, 6vw, 4rem); margin-bottom: 16px; line-height: 1.1; }
         .hero h2 { font-size: clamp(1rem, 2.2vw, 1.4rem); font-weight: 300; color: var(--text-muted); max-width: 900px; margin-bottom: 40px; line-height: 1.4; }
+
+        /* --- Hero Certification Badge --- */
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            padding: 6px 16px 6px 8px;
+            border-radius: 100px;
+            margin-bottom: 24px;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(8px);
+        }
+        .hero-badge:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+        .hero-badge-img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            background: #ffffff;
+            padding: 2px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .hero-badge-text {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+        .hero-badge-tag {
+            font-size: 0.72rem;
+            color: #d4af37;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-left: 2px;
+        }
 
         .hero-ctas { display: flex; flex-direction: column; align-items: center; gap: 20px; }
         .btn-main { display: inline-block; padding: 16px 32px; background-color: var(--accent); color: #000; font-weight: 600; font-size: 0.9rem; transition: var(--transition-smooth); }
@@ -205,7 +248,7 @@
         }
 
         @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-        .hero h1, .hero h2, .hero-ctas { animation: fadeIn 1s ease-out forwards; }
+        .hero-badge, .hero h1, .hero h2, .hero-ctas { animation: fadeIn 1s ease-out forwards; }
     </style>
 </head>
 <body>
@@ -222,6 +265,14 @@
 
     <!-- HERO SECTION -->
     <section class="hero">
+        <!-- IHK Badge -->
+        <a href="https://badges.ihk-kompetenz.plus/assertion/0103db54-214f-4653-a14e-7341d2dd5d7f" target="_blank" rel="noopener noreferrer" class="hero-badge" title="Digitales IHK-Zertifikat verifizieren">
+            <img src="ihk-social-media-manager-advanced.png" alt="IHK Abzeichen Social Media Manager Advanced" class="hero-badge-img">
+            <span class="hero-badge-text">Social Media Manager Advanced (IHK)</span>
+            <span class="hero-badge-tag" data-lang="de">Zertifiziert ↗</span>
+            <span class="hero-badge-tag" data-lang="en">Certified ↗</span>
+        </a>
+
         <h1 data-lang="de">Creative Production & Distribution Strategy</h1>
         <h1 data-lang="en">Creative Production & Distribution Strategy</h1>
         
@@ -482,14 +533,24 @@
     <section class="container" style="padding-top: 0; padding-bottom: 60px;">
         <div class="experience-grid">
             <div>
-                <div class="section-label" data-lang="de">Ausbildung</div>
-                <div class="section-label" data-lang="en">Education</div>
+                <div class="section-label" data-lang="de">Ausbildung & Weiterbildung</div>
+                <div class="section-label" data-lang="en">Education & Certifications</div>
                 <h4 data-lang="de">Universität Siegen <span class="exp-date">(Okt 2021 - Jan 2025)</span></h4>
                 <h4 data-lang="en">University of Siegen <span class="exp-date">(Oct 2021 - Jan 2025)</span></h4>
                 <p class="meta" data-lang="de">B.A. Medienwissenschaften und Literatur, Kultur & Medien | Gesamtnote: 1,86</p>
                 <p class="meta" data-lang="en">B.A. Media Studies and Literature, Culture & Media | Final Grade: 1.86</p>
                 <p class="desc" style="margin-top: 6px; font-size: 0.85rem;" data-lang="de"><strong>Bachelorarbeit:</strong> „Einfluss von KI auf die Filmproduktion. Eine Fallstudie am Beispiel von ‚ZONE OUT‘“ (Note: 2,1)</p>
                 <p class="desc" style="margin-top: 6px; font-size: 0.85rem;" data-lang="en"><strong>Bachelor Thesis:</strong> "Influence of AI on Film Production. A Case Study using 'ZONE OUT'" (Grade: 2.1)</p>
+
+                <!-- IHK Weiterbildung -->
+                <div style="margin-top: 24px;">
+                    <h4 data-lang="de">IHK Nord Westfalen <span class="exp-date">(Okt 2026 - Nov 2026)</span></h4>
+                    <h4 data-lang="en">IHK North Westphalia <span class="exp-date">(Oct 2026 - Nov 2026)</span></h4>
+                    <p class="meta" data-lang="de">Social Media Manager/-in Advanced (IHK) | Abschluss: Mit sehr gutem Erfolg</p>
+                    <p class="meta" data-lang="en">Social Media Manager Advanced (IHK) | Result: Passed with distinction</p>
+                    <p class="desc" style="margin-top: 6px; font-size: 0.85rem;" data-lang="de">50 Unterrichtsstunden, Facharbeit & Präsentation. Schwerpunkte: KI-gestützte Social-Media-Funktionen, Contentoptimierung, Social Media Ads & Influencer-Marketing.</p>
+                    <p class="desc" style="margin-top: 6px; font-size: 0.85rem;" data-lang="en">50 teaching hours, project paper & presentation. Focus: AI-supported social media features, content optimization, social media ads & influencer marketing.</p>
+                </div>
                 
                 <div style="margin-top: 32px;">
                     <div class="section-label" data-lang="de">Sprachkenntnisse</div>
