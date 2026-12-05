@@ -207,6 +207,36 @@
         /* --- Section Titles --- */
         .section-title { font-size: 1.6rem; margin-bottom: 32px; border-bottom: 1px solid var(--border); padding-bottom: 12px; display: inline-block; }
 
+        /* --- Services Section --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        .service-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: var(--transition-smooth);
+        }
+        .service-card:hover {
+            border-color: rgba(255, 255, 255, 0.35);
+            transform: translateY(-2px);
+        }
+        .service-card h3 {
+            font-size: 1.15rem;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+        .service-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
         /* --- Grid & Cards --- */
         .work-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 48px; margin-bottom: 48px; }
         .work-item { position: relative; background-color: #111; overflow: hidden; border: 1px solid var(--border); transition: var(--transition-smooth); }
@@ -267,6 +297,7 @@
         .close-modal { color: var(--text-main); float: right; font-size: 28px; font-weight: bold; cursor: pointer; line-height: 1; }
 
         @media (min-width: 768px) {
+            .services-grid { grid-template-columns: repeat(3, 1fr); gap: 32px; }
             .work-grid { grid-template-columns: repeat(2, 1fr); }
             .experience-grid { grid-template-columns: 1fr 1fr; }
             section { padding: 80px 10vw; }
@@ -344,8 +375,35 @@
         </div>
     </section>
 
+    <!-- SERVICES SECTION -->
+    <section class="container" style="padding-top: 0; padding-bottom: 60px; margin-top: -20px;">
+        <h2 class="section-title" data-lang="de">Leistungen</h2>
+        <h2 class="section-title" data-lang="en">Services</h2>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <h3 data-lang="de">Social-Media-Content & Strategie</h3>
+                <h3 data-lang="en">Social Media Content & Strategy</h3>
+                <p data-lang="de">Konzeption, Erstellung und Distribution von Content für TikTok und Instagram, dazu Monitoring und Reichweiten-Analyse.</p>
+                <p data-lang="en">Concept, creation and distribution of content for TikTok and Instagram, plus monitoring and reach analysis.</p>
+            </div>
+            <div class="service-card">
+                <h3 data-lang="de">Influencer-Marketing</h3>
+                <h3 data-lang="en">Influencer Marketing</h3>
+                <p data-lang="de">Strategische Auswahl passender Creator und Zusammenarbeit bei Kooperationen.</p>
+                <p data-lang="en">Strategic selection of suitable creators and collaboration on partnerships.</p>
+            </div>
+            <div class="service-card">
+                <h3 data-lang="de">PR & Events</h3>
+                <h3 data-lang="en">PR & Events</h3>
+                <p data-lang="de">Pressetexte, Presseverteiler und Medienansprache sowie Planung und Betreuung von Marken- und Filmevents.</p>
+                <p data-lang="en">Press releases, media lists and outreach as well as planning and support of brand and film events.</p>
+            </div>
+        </div>
+    </section>
+
     <!-- CONTENT SECTION 1: PR & DIST -->
-    <section class="container" style="padding-top: 0; padding-bottom: 20px; margin-top: -40px;">
+    <section class="container" style="padding-top: 0; padding-bottom: 20px;">
         <h2 class="section-title" data-lang="de">Social Media & Film-Marketing</h2>
         <h2 class="section-title" data-lang="en">Social Media & Film Marketing</h2>
         
@@ -663,10 +721,14 @@
             <span class="close-modal" onclick="closeModal('impressum')">&times;</span>
             <h2 data-lang="de">Impressum</h2>
             <h2 data-lang="en">Legal Notice</h2>
-            <p>Leon Röttger</p>
-            <p>E-Mail: leon.roettger@gmx.net<br>Telefon: +49 176 90778876</p>
+            <p data-lang="de">Angaben gemäß § 5 DDG</p>
+            <p data-lang="en">Information pursuant to § 5 DDG</p>
+            <p data-lang="de">Leon Röttger<br>Untietheide 2<br>48136 Münster</p>
+            <p data-lang="en">Leon Röttger<br>Untietheide 2<br>48136 Münster, Germany</p>
+            <p data-lang="de">E-Mail: leon.roettger@gmx.net<br>Telefon: +49 176 90778876</p>
+            <p data-lang="en">Email: leon.roettger@gmx.net<br>Phone: +49 176 90778876</p>
             <p data-lang="de">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Leon Röttger (Anschrift wie oben).</p>
-            <p data-lang="en">Responsible for the content according to § 18 Abs. 2 MStV: Leon Röttger (Address as above).</p>
+            <p data-lang="en">Responsible for the content pursuant to § 18 Abs. 2 MStV: Leon Röttger (address as above).</p>
         </div>
     </div>
 
